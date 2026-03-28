@@ -1,26 +1,110 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --charcoal: #2C2C2A;
+  --sage-dark: #5C7359;
+  --sage: #8A9E87;
+  --sage-light: #B8C9B5;
+  --sage-mist: #EDF2EC;
+  --white: #FAFAF7;
+  --gold: #C4A962;
+  --mid: #5A5A56;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-charcoal: var(--charcoal);
+  --color-sage-dark: var(--sage-dark);
+  --color-sage: var(--sage);
+  --color-sage-light: var(--sage-light);
+  --color-sage-mist: var(--sage-mist);
+  --color-nuri-white: var(--white);
+  --color-gold: var(--gold);
+  --color-mid: var(--mid);
+  --font-heading: var(--font-cormorant);
+  --font-body: var(--font-dm-sans);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--white);
+  color: var(--mid);
+  font-family: var(--font-body, "DM Sans", sans-serif);
+}
+
+/* Animated count-up numbers */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.4s ease-out;
+}
+
+/* Confetti for celebration */
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-100%) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+.confetti-piece {
+  position: fixed;
+  top: -10px;
+  width: 10px;
+  height: 10px;
+  animation: confetti-fall 3s ease-in forwards;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+/* Gold glow for break-even achievement */
+@keyframes gold-pulse {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(196, 169, 98, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 24px rgba(196, 169, 98, 0.6);
+  }
+}
+
+.gold-glow {
+  animation: gold-pulse 2s ease-in-out infinite;
+}
+
+/* Progress bar fill animation */
+@keyframes progress-fill {
+  from { width: 0%; }
+}
+
+.animate-progress {
+  animation: progress-fill 1s ease-out;
+}
+
+/* Smooth scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--sage-mist);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--sage-light);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--sage);
 }
